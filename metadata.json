@@ -1,0 +1,6 @@
+{
+  "name": "당신만의 성세천하",
+  "description": "당나라 무측천의 정치적 성장과 동아시아 국제문화 교류를 체험하는 역사교육용 선택지형 인터랙티브 드라마 게임",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
