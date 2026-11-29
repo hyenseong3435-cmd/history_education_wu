@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BACKGROUND_ASSETS, CHARACTER_ASSETS, VIDEO_ASSETS } from '../data/assets';
 import type { CharacterAssetId, EraPhase, StoryStep } from '../types/game';
-import { Maximize2, Pause, Play, RotateCcw, ScrollText, Volume2, VolumeX } from 'lucide-react';
+import { Image as ImageIcon, Maximize2, Pause, Play, RotateCcw, ScrollText, Volume2, VolumeX } from 'lucide-react';
 import { TransparentPortrait } from './TransparentPortrait';
 
 const EMPRESS_OUTFIT_POOL: CharacterAssetId[] = ['wu_empress', 'wu_reading', 'wu_soyi_beige'];
@@ -11,6 +11,7 @@ interface StageDisplayProps {
   phase?: EraPhase;
   suppressVideoPlayback?: boolean;
   onOpenVideoTheater?: () => void;
+  onOpenArtifactModal?: () => void;
   onVideoEnded?: () => void;
   children?: React.ReactNode;
 }
@@ -66,6 +67,7 @@ export const StageDisplay: React.FC<StageDisplayProps> = ({
   phase,
   suppressVideoPlayback,
   onOpenVideoTheater,
+  onOpenArtifactModal,
   onVideoEnded,
   children,
 }) => {
@@ -148,8 +150,10 @@ export const StageDisplay: React.FC<StageDisplayProps> = ({
     <div
       className={`relative w-full overflow-hidden rounded-t-xl border border-[#c9a24d]/30 bg-[#0d0907] shadow-2xl xl:aspect-video xl:min-h-0 xl:max-h-none xl:rounded-b-xl ${
         step.type === 'video'
-          ? 'aspect-video min-h-[210px]'
-          : 'aspect-[4/3] min-h-[250px] max-h-[44dvh] md:aspect-video md:max-h-[48dvh]'
+          ? 'aspect-video min-h-[200px]'
+          : step.type === 'document'
+          ? 'aspect-[4/3] min-h-[265px] max-h-[50dvh] md:aspect-video md:max-h-[48dvh]'
+          : 'aspect-[16/10] min-h-[210px] max-h-[38dvh] sm:aspect-[4/3] sm:min-h-[250px] sm:max-h-[44dvh] md:aspect-video md:max-h-[48dvh]'
       }`}
       style={{
         background: bg.fallbackGradient,
@@ -246,45 +250,49 @@ export const StageDisplay: React.FC<StageDisplayProps> = ({
               )}
 
               {/* Top-right video controls so top-left remains clear */}
-              <div className="absolute right-4 top-4 z-20 flex flex-wrap items-center justify-end gap-2">
+              <div className="absolute right-2 top-2 z-20 flex flex-wrap items-center justify-end gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
                 {onOpenVideoTheater && (
                   <button
                     type="button"
                     onClick={onOpenVideoTheater}
-                    className="flex h-9 items-center gap-1.5 rounded border border-[#f0cf7b]/70 bg-[#5e1310]/90 px-3 text-xs font-semibold text-[#f9ebd2] transition hover:bg-[#7b1c17]"
+                    className="flex h-8 items-center gap-1 rounded border border-[#f0cf7b]/70 bg-[#5e1310]/90 px-2.5 text-[11px] font-semibold text-[#f9ebd2] transition hover:bg-[#7b1c17] sm:h-9 sm:gap-1.5 sm:px-3 sm:text-xs"
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
-                    <span>별도 창으로 보기</span>
+                    <span className="sm:hidden">크게 보기</span>
+                    <span className="hidden sm:inline">별도 창으로 보기</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={handleTogglePlay}
-                  className="flex h-9 items-center gap-1.5 rounded border border-[#c9a24d]/40 bg-black/75 px-3 text-xs text-[#f5efe6] transition hover:bg-[#3a1612]"
+                  aria-label={isPlaying ? '일시정지' : '재생'}
+                  className="flex h-8 items-center gap-1.5 rounded border border-[#c9a24d]/40 bg-black/75 px-2 text-xs text-[#f5efe6] transition hover:bg-[#3a1612] sm:h-9 sm:px-3"
                 >
                   {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  <span>{isPlaying ? '일시정지' : '재생'}</span>
+                  <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleToggleMute}
-                  className="flex h-9 items-center gap-1.5 rounded border border-[#c9a24d]/40 bg-black/75 px-3 text-xs text-[#f5efe6] transition hover:bg-[#3a1612]"
+                  aria-label={isMuted ? '소리 켜기' : '소리 끄기'}
+                  className="flex h-8 items-center gap-1.5 rounded border border-[#c9a24d]/40 bg-black/75 px-2 text-xs text-[#f5efe6] transition hover:bg-[#3a1612] sm:h-9 sm:px-3"
                   title={isMuted ? '소리 켜기' : '음소거'}
                 >
                   {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                  <span>{isMuted ? '소리 켜기' : '소리 끄기'}</span>
+                  <span className="hidden sm:inline">{isMuted ? '소리 켜기' : '소리 끄기'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setVideoKey((k) => k + 1)}
-                  className="flex h-9 items-center gap-1.5 rounded border border-[#c9a24d]/40 bg-black/75 px-3 text-xs text-[#f5efe6] transition hover:bg-[#3a1612]"
+                  aria-label="다시 재생"
+                  className="flex h-8 items-center gap-1.5 rounded border border-[#c9a24d]/40 bg-black/75 px-2 text-xs text-[#f5efe6] transition hover:bg-[#3a1612] sm:h-9 sm:px-3"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  <span>다시 재생</span>
+                  <span className="hidden sm:inline">다시 재생</span>
                 </button>
               </div>
               {step.videoCaption && (
-                <div className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded border border-[#c9a24d]/40 bg-black/65 px-4 py-1 text-xs tracking-wide text-[#f7e7b4]">
+                <div className="pointer-events-none absolute bottom-2 left-2 right-2 truncate rounded border border-[#c9a24d]/40 bg-black/70 px-3 py-1 text-center text-[11px] tracking-wide text-[#f7e7b4] sm:bottom-auto sm:left-1/2 sm:right-auto sm:top-4 sm:-translate-x-1/2 sm:px-4 sm:text-xs">
                   <Play className="mr-1.5 inline h-3 w-3" />
                   {step.videoCaption}
                 </div>
@@ -333,14 +341,14 @@ export const StageDisplay: React.FC<StageDisplayProps> = ({
                       className="h-full w-auto max-w-full object-contain object-bottom"
                     />
                   ) : (
-                    <div className="h-[85%] w-40 overflow-hidden rounded-t-full border border-[#c9a24d]/30 bg-[#17100c]/85">
+                    <div className="h-[85%] w-[84%] max-w-[155px] overflow-hidden rounded-t-full border border-[#c9a24d]/30 bg-[#17100c]/85">
                       <SilhouetteFigure label={meta?.silhouetteLabel || char.name} />
                     </div>
                   )}
 
                   {/* Subtle floating character nameplate below sprite */}
-                  <div className="mt-1 rounded bg-black/65 px-2.5 py-0.5 text-center backdrop-blur-sm">
-                    <span className="text-[11px] font-semibold tracking-wide text-[#f7e7b4] sm:text-xs">
+                  <div className="mt-1 max-w-full rounded bg-black/65 px-2 py-0.5 text-center backdrop-blur-sm sm:px-2.5">
+                    <span className="block truncate text-[10.5px] font-semibold tracking-wide text-[#f7e7b4] sm:text-xs">
                       {char.name}
                     </span>
                   </div>
@@ -377,6 +385,42 @@ export const StageDisplay: React.FC<StageDisplayProps> = ({
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {/* Artifact Showcase Overlay (Chang'an Exploration: Huxuan Dance / Silk Road Treasures) */}
+      {step.artifactShowcase === 'huxuan' && (
+        <div className="pointer-events-auto absolute right-2 top-2 z-20 w-32 overflow-hidden rounded-lg border border-[#c9a24d]/70 bg-[#140d0a]/92 shadow-[0_14px_34px_rgba(0,0,0,0.8)] sm:right-5 sm:top-4 sm:w-64">
+          <div className="border-b border-[#c9a24d]/30 bg-[#4e100d]/90 px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#f7e7b4] sm:px-2.5 sm:py-1 sm:text-xs">
+            호선무(胡旋舞)
+          </div>
+          <div className="aspect-video w-full bg-black">
+            <video
+              src={VIDEO_ASSETS.huxuan_dance.src}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="hidden px-2.5 py-1.5 text-[11px] leading-snug text-[#dfd0ba] sm:block">
+            둥근 카펫 위에서 현란하게 회전하는 서역 소그드계 무희의 춤
+          </div>
+        </div>
+      )}
+
+      {step.artifactShowcase === 'silkroad_goods' && onOpenArtifactModal && (
+        <div className="pointer-events-auto absolute right-2 top-2 z-20 sm:right-5 sm:top-4">
+          <button
+            type="button"
+            onClick={onOpenArtifactModal}
+            className="flex items-center gap-1.5 rounded-lg border border-[#f0cf7b]/80 bg-[#5e1310]/92 px-2.5 py-1.5 text-[11px] font-bold text-[#f9ebd2] shadow-[0_10px_28px_rgba(0,0,0,0.75)] transition hover:border-white hover:bg-[#7b1c17] sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm"
+          >
+            <ImageIcon className="h-3.5 w-3.5 text-[#f3cf75] sm:h-4 sm:w-4" />
+            <span className="sm:hidden">유물 사진 보기</span>
+            <span className="hidden sm:inline">서시 교역 유물 사진 보기 (별도 창)</span>
+          </button>
         </div>
       )}
 

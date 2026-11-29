@@ -85,12 +85,16 @@ export const VideoTheaterModal: React.FC<VideoTheaterModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-3 backdrop-blur-sm sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-2.5 backdrop-blur-sm sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label={step.videoCaption || video.label}
+      onClick={onClose}
     >
-      <div className="animate-stage-enter relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#c9a24d]/70 bg-[#140d0a] text-[#f5efe6] shadow-[0_24px_80px_rgba(0,0,0,0.95)]">
+      <div
+        className="animate-stage-enter relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#c9a24d]/70 bg-[#140d0a] text-[#f5efe6] shadow-[0_24px_80px_rgba(0,0,0,0.95)]"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#c9a24d]/35 bg-gradient-to-r from-[#5e1310] via-[#45100d] to-[#24140e] px-3.5 py-2.5 sm:px-5 sm:py-3">
           <div className="flex min-w-0 items-center gap-2">
@@ -114,7 +118,8 @@ export const VideoTheaterModal: React.FC<VideoTheaterModalProps> = ({
               title="화면 출력 비율 전환"
             >
               <Maximize2 className="h-3 w-3" />
-              <span>
+              <span className="sm:hidden">{aspectMode === 'native' ? '원본 비율' : '16:9'}</span>
+              <span className="hidden sm:inline">
                 {aspectMode === 'native'
                   ? NATIVE_RATIO_LABELS[step.videoId]
                   : '16:9 와이드 고정'}
@@ -158,7 +163,7 @@ export const VideoTheaterModal: React.FC<VideoTheaterModalProps> = ({
         {/* Dedicated Unobstructed Video Viewport */}
         <div className="overflow-y-auto">
           <div className="flex w-full items-center justify-center bg-black px-2 py-2 sm:px-4 sm:py-3">
-            <div className={`relative w-full max-h-[58vh] overflow-hidden rounded-lg border border-[#c9a24d]/30 bg-black ${containerAspect}`}>
+            <div className={`relative w-full max-h-[46dvh] overflow-hidden rounded-lg border border-[#c9a24d]/30 bg-black sm:max-h-[58dvh] ${containerAspect}`}>
               <video
                 ref={videoRef}
                 key={`${video.id}-${videoKey}`}
@@ -220,18 +225,18 @@ export const VideoTheaterModal: React.FC<VideoTheaterModalProps> = ({
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+            <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#c9a24d]/45 bg-black/45 px-4 py-2 text-xs font-medium text-[#e6d5b8] transition hover:border-[#c9a24d] hover:text-white sm:text-sm"
+                className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-md border border-[#c9a24d]/45 bg-black/45 px-4 py-2 text-xs font-medium text-[#e6d5b8] transition hover:border-[#c9a24d] hover:text-white sm:w-auto sm:text-sm"
               >
                 <span>창 닫기</span>
               </button>
               <button
                 type="button"
                 onClick={onNext}
-                className="flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#f0cf7b] bg-gradient-to-r from-[#7b1c17] to-[#59120e] px-5 py-2 text-xs font-bold text-[#f9ebd2] shadow transition hover:from-[#96221c] hover:to-[#6d1611] sm:text-sm"
+                className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-md border border-[#f0cf7b] bg-gradient-to-r from-[#7b1c17] to-[#59120e] px-5 py-2 text-xs font-bold text-[#f9ebd2] shadow transition hover:from-[#96221c] hover:to-[#6d1611] sm:w-auto sm:text-sm"
               >
                 <span>다음 장면으로</span>
                 <ChevronRight className="h-4 w-4" />

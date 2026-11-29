@@ -1,6 +1,7 @@
 import React from 'react';
 import { BACKGROUND_ASSETS, CHARACTER_ASSETS, TITLE_CREST_IMAGE, VIDEO_ASSETS } from '../data/assets';
-import type { ChoiceLogEntry, CoreStats, EndingData, Relations } from '../types/game';
+import { STAT_MAX, computeInternationalSummary } from '../data/relationsConfig';
+import type { ChoiceLogEntry, CoreStats, EndingData, GameFlags, Relations } from '../types/game';
 import { BookOpen, History, RotateCcw, Undo2 } from 'lucide-react';
 import { TransparentPortrait } from './TransparentPortrait';
 
@@ -8,6 +9,7 @@ interface EndingScreenProps {
   ending: EndingData;
   stats: CoreStats;
   relations: Relations;
+  flags: GameFlags;
   choiceLog: ChoiceLogEntry[];
   canUndo: boolean;
   onUndoLastChoice: () => void;
@@ -20,6 +22,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
   ending,
   stats,
   relations,
+  flags,
   choiceLog,
   canUndo,
   onUndoLastChoice,
@@ -29,8 +32,17 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
 }) => {
   const bg = ending.background ? BACKGROUND_ASSETS[ending.background] : BACKGROUND_ASSETS.palace_exterior_sunset;
   const char = ending.characterAsset ? CHARACTER_ASSETS[ending.characterAsset] : null;
-
   const isVictory = ending.tone === 'victory';
+  const intlSummary = computeInternationalSummary(relations);
+
+  const keyFlagBadges: { label: string; active: boolean }[] = [
+    { label: '대운경 정당화 활용', active: flags.daeyunAccepted },
+    { label: '서경업 반란 진압', active: flags.seoRebellionCrushed },
+    { label: '불교·민생 문화 후원', active: flags.ep05CulturalSponsored },
+    { label: '신라 적극 지원', active: flags.supportedSilla },
+    { label: '소그드 상인 제재', active: flags.merchantsBlocked },
+    { label: '왜국 사신 수용 거절', active: flags.ep04WaRejected },
+  ].filter((f) => f.active);
 
   return (
     <div className="relative overflow-hidden rounded-xl border border-[#c9a24d]/50 bg-[#140d0a] text-[#f5efe6] shadow-2xl">
@@ -138,10 +150,12 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
             </div>
           </div>
 
-          {/* Stats & Choice History */}
+          {/* Stats, International Relations, Key Flags & Choice History */}
           <div className="space-y-4">
             <div className="rounded-lg border border-[#c9a24d]/25 bg-[#1e1410] p-3.5 sm:p-4">
-              <h3 className="mb-3 text-sm font-bold text-[#f0cf7b]">최종 능력치 및 세력 결과</h3>
+              <h3 className="mb-3 text-sm font-bold text-[#f0cf7b]">
+                최종 능력치 · 국제 관계 · 주요 분기 판정 요소
+              </h3>
               <div className="grid grid-cols-5 gap-1.5 text-center sm:gap-2">
                 {[
                   { label: '야망', val: stats.ambition },
@@ -154,6 +168,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
                     <div className="text-[10px] text-[#cbb99f] sm:text-[11px]">{s.label}</div>
                     <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#f7e7b4] sm:text-base">
                       {s.val}
+                      <span className="hidden text-[10px] font-normal text-[#a8947a] sm:inline">/{STAT_MAX}</span>
                     </div>
                   </div>
                 ))}
@@ -163,9 +178,31 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
                 <div>신흥 관료 지지: <span className="font-mono font-bold text-[#f0cf7b]">{relations.newOfficials}</span></div>
                 <div>불교계 관계: <span className="font-mono font-bold text-[#f0cf7b]">{relations.buddhists}</span></div>
                 <div>삼이교 관계: <span className="font-mono font-bold text-[#f0cf7b]">{relations.samiReligions}</span></div>
-                <div>이치의 마음: <span className="font-mono font-bold text-[#f0cf7b]">{relations.gaozongLove}</span></div>
+                <div>총애: <span className="font-mono font-bold text-[#f0cf7b]">{relations.gaozongLove}</span></div>
                 <div>국가 통제력: <span className="font-mono font-bold text-[#f0cf7b]">{relations.stateControl}</span></div>
+                <div className="sm:col-span-2 mt-1 border-t border-white/10 pt-1.5">
+                  국제 관계 복합 지수:{' '}
+                  <span className={`font-mono font-bold ${intlSummary.toneClass}`}>
+                    {intlSummary.compositeScore >= 0 ? `+${intlSummary.compositeScore}` : intlSummary.compositeScore} ({intlSummary.statusLabel})
+                  </span>
+                </div>
               </div>
+
+              {keyFlagBadges.length > 0 && (
+                <div className="mt-3 border-t border-white/10 pt-2.5">
+                  <div className="mb-1.5 text-[11px] font-semibold text-[#e0b85c]">반영된 주요 역사 분기</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {keyFlagBadges.map((badge) => (
+                      <span
+                        key={badge.label}
+                        className="rounded border border-[#c9a24d]/35 bg-[#2a1912] px-2 py-0.5 text-[11px] text-[#f7e7b4]"
+                      >
+                        ✓ {badge.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="rounded-lg border border-[#c9a24d]/25 bg-[#1e1410] p-4">
@@ -191,22 +228,22 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
         </div>
 
         {/* Recovery & Restart Actions */}
-        <div className="flex flex-wrap items-center justify-center gap-3 border-t border-[#c9a24d]/25 pt-5">
+        <div className="flex flex-col items-stretch justify-center gap-2.5 border-t border-[#c9a24d]/25 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           {ending.id === 'ep07_sang_favor_fail' && onRevisitEp06Love && (
             <button
               type="button"
               onClick={onRevisitEp06Love}
-              className="flex min-h-[44px] items-center gap-2 rounded-lg border border-[#f0cf7b] bg-gradient-to-r from-[#7b1c17] to-[#59120e] px-5 py-2.5 text-sm font-semibold text-[#f9ebd2] transition hover:from-[#96221c] hover:to-[#6d1611]"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#f0cf7b] bg-gradient-to-r from-[#7b1c17] to-[#59120e] px-4 py-2.5 text-xs font-semibold text-[#f9ebd2] transition hover:from-[#96221c] hover:to-[#6d1611] sm:w-auto sm:px-5 sm:text-sm"
             >
-              <Undo2 className="h-4 w-4" />
-              <span>EP.06 소숙비·왕황후 선택(이치의 마음)으로 돌아가기</span>
+              <Undo2 className="h-4 w-4 shrink-0" />
+              <span>EP.06 소숙비·왕황후 선택(총애 분기)으로 돌아가기</span>
             </button>
           )}
           {canUndo && (
             <button
               type="button"
               onClick={onUndoLastChoice}
-              className="flex min-h-[44px] items-center gap-2 rounded-lg border border-[#c9a24d] bg-gradient-to-r from-[#6e1410] to-[#4e100d] px-5 py-2.5 text-sm font-semibold text-[#f9ebd2] transition hover:from-[#8c1d18] hover:to-[#631511]"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#c9a24d] bg-gradient-to-r from-[#6e1410] to-[#4e100d] px-5 py-2.5 text-sm font-semibold text-[#f9ebd2] transition hover:from-[#8c1d18] hover:to-[#631511] sm:w-auto"
             >
               <Undo2 className="h-4 w-4" />
               <span>이전 장면으로 돌아가기</span>
@@ -215,7 +252,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
           <button
             type="button"
             onClick={onOpenArchive}
-            className="flex min-h-[44px] items-center gap-2 rounded-lg border border-[#c9a24d]/55 bg-[#231711] px-5 py-2.5 text-sm font-medium text-[#f0cf7b] transition hover:bg-[#332118]"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#c9a24d]/55 bg-[#231711] px-5 py-2.5 text-sm font-medium text-[#f0cf7b] transition hover:bg-[#332118] sm:w-auto"
           >
             <BookOpen className="h-4 w-4" />
             <span>사료 노트 열기</span>
@@ -223,7 +260,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
           <button
             type="button"
             onClick={onRestartGame}
-            className="flex min-h-[44px] items-center gap-2 rounded-lg border border-stone-600 bg-stone-900 px-5 py-2.5 text-sm font-medium text-stone-200 transition hover:border-[#c9a24d] hover:text-white"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-stone-600 bg-stone-900 px-5 py-2.5 text-sm font-medium text-stone-200 transition hover:border-[#c9a24d] hover:text-white sm:w-auto"
           >
             <RotateCcw className="h-4 w-4" />
             <span>처음부터 다시 시작</span>

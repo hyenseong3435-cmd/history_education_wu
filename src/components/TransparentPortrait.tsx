@@ -41,6 +41,19 @@ async function removeCutoutBackground(src: string): Promise<string> {
         const data = imageData.data;
         const total = w * h;
 
+        // Detect pure-white cutout margins from corners
+        const cornerOffsets = [0, w - 1, (h - 1) * w, h * w - 1];
+        let cornerWhiteCount = 0;
+        for (const ci of cornerOffsets) {
+          const cp = ci * 4;
+          if (data[cp + 3] < 24 || Math.min(data[cp], data[cp + 1], data[cp + 2]) >= 250) {
+            cornerWhiteCount++;
+          }
+        }
+        const strictWhiteCutout = cornerWhiteCount >= 3;
+        const whiteFloor = strictWhiteCutout ? 250 : 242;
+        const satCeiling = strictWhiteCutout ? 6 : 14;
+
         const isOuterWhite = (idx: number) => {
           const p = idx * 4;
           const a = data[p + 3];
@@ -50,7 +63,9 @@ async function removeCutoutBackground(src: string): Promise<string> {
           const b = data[p + 2];
           const maxC = Math.max(r, g, b);
           const minC = Math.min(r, g, b);
-          return r >= 238 && g >= 238 && b >= 238 && maxC - minC <= 18;
+          // Warm ivory/cream robes (e.g. Gaozong's imperial yellow-white silk) have R > B
+          if (r - b >= 4) return false;
+          return minC >= whiteFloor && maxC - minC <= satCeiling;
         };
 
         // 1. Edge-seeded BFS flood-fill (protects white garments touching only bottom center)
@@ -111,6 +126,29 @@ async function removeCutoutBackground(src: string): Promise<string> {
             if (!bgMask[n] && isOuterWhite(n)) {
               bgMask[n] = 1;
               queue[qTail++] = n;
+            }
+          }
+        }
+
+        // Fill only narrow enclosed gaps/notches (<= 14px) along shoulders & garments (y >= 48% height)
+        const shoulderStartY = Math.floor(h * 0.48);
+        for (let y = shoulderStartY; y < h; y++) {
+          let x = 0;
+          while (x < w) {
+            if (!bgMask[y * w + x] && data[(y * w + x) * 4 + 3] >= 24) {
+              x++;
+              continue;
+            }
+            const gapStart = x;
+            while (x < w && (bgMask[y * w + x] || data[(y * w + x) * 4 + 3] < 24)) {
+              x++;
+            }
+            const gapEnd = x - 1;
+            const gapWidth = gapEnd - gapStart + 1;
+            if (gapStart > 0 && x < w && gapWidth <= 14) {
+              for (let gx = gapStart; gx <= gapEnd; gx++) {
+                bgMask[y * w + gx] = 0;
+              }
             }
           }
         }
@@ -185,7 +223,7 @@ async function removeCutoutBackground(src: string): Promise<string> {
           }
         }
 
-        // 3. Soft 1-2px edge anti-aliasing to eliminate white fringe halos
+        // 3. Gentle 1px neutral white-halo feathering (never turns ivory/cream shoulders translucent)
         for (let y = 1; y < h - 1; y++) {
           for (let x = 1; x < w - 1; x++) {
             const idx = y * w + x;
@@ -202,10 +240,10 @@ async function removeCutoutBackground(src: string): Promise<string> {
               const r = data[p];
               const g = data[p + 1];
               const b = data[p + 2];
-              const lum = (r + g + b) / 3;
-              const sat = Math.max(r, g, b) - Math.min(r, g, b);
-              if (lum > 218 && sat < 24) {
-                data[p + 3] = Math.round(data[p + 3] * 0.25);
+              const minC = Math.min(r, g, b);
+              const sat = Math.max(r, g, b) - minC;
+              if (minC >= 244 && sat <= 6 && r - b < 4) {
+                data[p + 3] = Math.round(data[p + 3] * 0.45);
               }
             }
           }

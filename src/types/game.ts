@@ -152,6 +152,8 @@ export interface FactionRound {
   }[];
 }
 
+export type ChanganLocationId = 'jingjiao' | 'zoroastrian' | 'tavern' | 'west_market';
+
 export type StepType =
   | 'dialogue'
   | 'narration'
@@ -161,7 +163,29 @@ export type StepType =
   | 'choice'
   | 'faction_battle'
   | 'history_lesson'
+  | 'changan_map'
+  | 'zoroastrian_explore'
   | 'chapter_end';
+
+export interface HistoricalRecordCard {
+  title: string;
+  bullets: string[];
+  keywords: string;
+}
+
+export interface InspectItemMeta {
+  id: string;
+  label: string;
+  badge?: string;
+  description: string;
+}
+
+export interface InspectPanelConfig {
+  title: string;
+  instruction?: string;
+  disclaimer?: string;
+  items: InspectItemMeta[];
+}
 
 export interface StoryStep {
   id: string;
@@ -184,6 +208,11 @@ export interface StoryStep {
   factionFailEndingId?: string;
   lessonId?: string;
   historicalDistinctionNote?: string;
+  historicalRecordCard?: HistoricalRecordCard;
+  inspectPanel?: InspectPanelConfig;
+  artifactShowcase?: 'huxuan' | 'silkroad_goods';
+  markExploredLocation?: ChanganLocationId;
+  returnToStepId?: string;
   nextStepId?: string;
   nextStepByFlag?: {
     flag: keyof GameFlags;
@@ -251,4 +280,6 @@ export interface GameSnapshot {
   relations: Relations;
   flags: GameFlags;
   choiceLog: ChoiceLogEntry[];
+  selectedChoiceIds?: string[];
+  exploredChanganLocations?: ChanganLocationId[];
 }

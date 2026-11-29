@@ -180,7 +180,7 @@ export const FactionBattlePanel: React.FC<FactionBattlePanelProps> = ({ rounds, 
             <button
               type="button"
               onClick={handleNextRound}
-              className="flex items-center gap-1.5 rounded border border-[#c9a24d] bg-[#6e1410] px-4 py-2 text-xs font-semibold text-[#f9ebd2] transition hover:bg-[#8c1d18]"
+              className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded border border-[#c9a24d] bg-[#6e1410] px-4 py-2 text-xs font-semibold text-[#f9ebd2] transition hover:bg-[#8c1d18] sm:w-auto sm:text-sm"
             >
               <span>{roundIdx + 1 >= rounds.length ? '최종 결과 판정' : '다음 안건으로'}</span>
               <ArrowRight className="h-3.5 w-3.5" />

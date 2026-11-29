@@ -42,7 +42,7 @@ export const ChapterTransitionModal: React.FC<ChapterTransitionModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-stage-enter relative w-full max-w-lg overflow-hidden rounded-xl border border-[#c9a24d]/75 bg-gradient-to-b from-[#23140f] via-[#170e0b] to-[#110a08] text-center text-[#f5efe6] shadow-[0_24px_70px_rgba(0,0,0,0.9)]"
+        className="animate-stage-enter relative max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#c9a24d]/75 bg-gradient-to-b from-[#23140f] via-[#170e0b] to-[#110a08] text-center text-[#f5efe6] shadow-[0_24px_70px_rgba(0,0,0,0.9)]"
       >
         {/* Top Crimson & Gold Accent Header */}
         <div className="flex items-center justify-between border-b border-[#c9a24d]/35 bg-gradient-to-r from-[#5e1310] via-[#45100d] to-[#24140e] px-5 py-3">
@@ -109,7 +109,7 @@ export const ChapterTransitionModal: React.FC<ChapterTransitionModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex min-h-[44px] items-center gap-2 rounded-lg border border-[#f0cf7b] bg-gradient-to-r from-[#7b1c17] to-[#59120e] px-7 py-2.5 text-sm font-bold text-[#f9ebd2] shadow-lg transition hover:from-[#96221c] hover:to-[#6d1611]"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#f0cf7b] bg-gradient-to-r from-[#7b1c17] to-[#59120e] px-7 py-2.5 text-sm font-bold text-[#f9ebd2] shadow-lg transition hover:from-[#96221c] hover:to-[#6d1611] sm:w-auto"
             >
               <span>챕터 시작하기</span>
               <ArrowRight className="h-4 w-4" />

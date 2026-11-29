@@ -1,12 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import {
   BACKGROUND_ASSETS,
+  CHANGAN_MAP_IMAGE,
   CHARACTER_ASSETS,
+  SILKROAD_ARTIFACTS,
   TITLE_CREST_IMAGE,
   VIDEO_ASSETS,
 } from '../data/assets';
 import type { VideoAssetId } from '../types/game';
-import { Film, Image as ImageIcon, Users, X, ZoomIn } from 'lucide-react';
+import { AlertCircle, Film, Image as ImageIcon, Package, Users, X, ZoomIn } from 'lucide-react';
 import { TransparentPortrait } from './TransparentPortrait';
 
 interface MediaGalleryModalProps {
@@ -14,13 +16,14 @@ interface MediaGalleryModalProps {
   onClose: () => void;
 }
 
-type GalleryTab = 'videos' | 'characters' | 'backgrounds';
+type GalleryTab = 'videos' | 'characters' | 'backgrounds' | 'artifacts';
 
 interface PreviewItem {
   kind: 'character' | 'background';
   title: string;
   subtitle: string;
   src: string;
+  cautionNote?: string;
 }
 
 export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, onClose }) => {
@@ -43,8 +46,14 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
   const activeVideo = VIDEO_ASSETS[selectedVideoId] ?? videos[0];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-5">
-      <div className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#c9a24d]/60 bg-[#160f0b] text-[#f5efe6] shadow-2xl">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-2.5 backdrop-blur-sm sm:p-5"
+      onClick={onClose}
+    >
+      <div
+        className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#c9a24d]/60 bg-[#160f0b] text-[#f5efe6] shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#c9a24d]/35 bg-gradient-to-r from-[#5e1310] via-[#45100d] to-[#24140e] px-4 py-3 sm:px-5 sm:py-3.5">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -54,7 +63,7 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
                 미디어 자료실 · 이미지 및 영상 아카이브
               </h2>
               <p className="text-[11px] text-[#e6cfa0]">
-                영상({videos.length}편) · 인물({characters.length}종) · 배경 및 문양({backgrounds.length + 1}종)
+                영상({videos.length}편) · 인물({characters.length}종) · 배경 및 지도({backgrounds.length + 2}종) · 서시 유물({SILKROAD_ARTIFACTS.length}종)
               </p>
             </div>
           </div>
@@ -69,14 +78,14 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
         </div>
 
         {/* Category Tabs */}
-        <div className="flex shrink-0 flex-wrap gap-1.5 border-b border-[#c9a24d]/20 bg-[#120b08] px-3 py-2 sm:gap-2 sm:px-4 sm:py-2.5">
+        <div className="no-scrollbar flex shrink-0 flex-nowrap gap-1.5 overflow-x-auto border-b border-[#c9a24d]/20 bg-[#120b08] px-3 py-2 sm:flex-wrap sm:gap-2 sm:px-4 sm:py-2.5">
           <button
             type="button"
             onClick={() => {
               setActiveTab('videos');
               setPreviewItem(null);
             }}
-            className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
               activeTab === 'videos'
                 ? 'border-[#f0cf7b] bg-[#6e1410] text-[#f9ebd2]'
                 : 'border-[#c9a24d]/25 bg-[#1e1410] text-[#cbb99f] hover:border-[#c9a24d]/60 hover:text-white'
@@ -91,7 +100,7 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
               setActiveTab('characters');
               setPreviewItem(null);
             }}
-            className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
               activeTab === 'characters'
                 ? 'border-[#f0cf7b] bg-[#6e1410] text-[#f9ebd2]'
                 : 'border-[#c9a24d]/25 bg-[#1e1410] text-[#cbb99f] hover:border-[#c9a24d]/60 hover:text-white'
@@ -106,14 +115,29 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
               setActiveTab('backgrounds');
               setPreviewItem(null);
             }}
-            className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
               activeTab === 'backgrounds'
                 ? 'border-[#f0cf7b] bg-[#6e1410] text-[#f9ebd2]'
                 : 'border-[#c9a24d]/25 bg-[#1e1410] text-[#cbb99f] hover:border-[#c9a24d]/60 hover:text-white'
             }`}
           >
             <ImageIcon className="h-3.5 w-3.5" />
-            <span>배경 · 문양 ({backgrounds.length + 1})</span>
+            <span>배경 · 지도 · 문양 ({backgrounds.length + 2})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('artifacts');
+              setPreviewItem(null);
+            }}
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
+              activeTab === 'artifacts'
+                ? 'border-[#f0cf7b] bg-[#6e1410] text-[#f9ebd2]'
+                : 'border-[#c9a24d]/25 bg-[#1e1410] text-[#cbb99f] hover:border-[#c9a24d]/60 hover:text-white'
+            }`}
+          >
+            <Package className="h-3.5 w-3.5" />
+            <span>서시 교역 유물 ({SILKROAD_ARTIFACTS.length})</span>
           </button>
         </div>
 
@@ -213,6 +237,35 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
 
           {activeTab === 'backgrounds' && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {/* Chang'an City Map */}
+              <button
+                type="button"
+                onClick={() =>
+                  setPreviewItem({
+                    kind: 'background',
+                    title: '당나라 장안성 구조도',
+                    subtitle: 'EP.02 장안의 하루 특별 탐방 지도',
+                    src: CHANGAN_MAP_IMAGE,
+                  })
+                }
+                className="group overflow-hidden rounded-xl border border-[#c9a24d]/30 bg-[#1d1410] text-left transition hover:border-[#f0cf7b]"
+              >
+                <div className="relative aspect-video w-full overflow-hidden bg-[#efe3cf]">
+                  <img
+                    src={CHANGAN_MAP_IMAGE}
+                    alt="당나라 장안성 구조도"
+                    className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
+                  />
+                  <span className="absolute right-2 top-2 rounded bg-black/65 p-1.5 text-[#f0cf7b] opacity-0 transition group-hover:opacity-100">
+                    <ZoomIn className="h-4 w-4" />
+                  </span>
+                </div>
+                <div className="px-3.5 py-2.5">
+                  <div className="text-sm font-bold text-[#f7e7b4]">당나라 장안성 구조도</div>
+                  <div className="text-[11px] text-[#cbb99f]">EP.02 장안의 하루 탐방 지도</div>
+                </div>
+              </button>
+
               {/* Flaming Peony Crest */}
               <button
                 type="button"
@@ -220,7 +273,7 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
                   setPreviewItem({
                     kind: 'background',
                     title: '타오르는 모란 문양',
-                    subtitle: '타이틀 상징 및 배드 엔딩 문양',
+                    subtitle: '배드 엔딩 상징 문양',
                     src: TITLE_CREST_IMAGE,
                   })
                 }
@@ -238,7 +291,7 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
                 </div>
                 <div className="px-3.5 py-2.5">
                   <div className="text-sm font-bold text-[#f7e7b4]">타오르는 모란 문양</div>
-                  <div className="text-[11px] text-[#cbb99f]">타이틀 및 배드 엔딩 상징</div>
+                  <div className="text-[11px] text-[#cbb99f]">배드 엔딩 상징 문양</div>
                 </div>
               </button>
 
@@ -277,6 +330,53 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
               ))}
             </div>
           )}
+
+          {activeTab === 'artifacts' && (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {SILKROAD_ARTIFACTS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() =>
+                    setPreviewItem({
+                      kind: 'background',
+                      title: item.title,
+                      subtitle: item.category,
+                      src: item.src,
+                      cautionNote: item.cautionNote,
+                    })
+                  }
+                  className="group flex flex-col overflow-hidden rounded-xl border border-[#c9a24d]/30 bg-[#1d1410] text-left transition hover:border-[#f0cf7b]"
+                >
+                  <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-[#0b0705] p-3">
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      className="max-h-full w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute right-2 top-2 rounded bg-black/65 p-1.5 text-[#f0cf7b] opacity-0 transition group-hover:opacity-100">
+                      <ZoomIn className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <div className="flex-1 px-4 py-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-[#f7e7b4]">{item.title}</span>
+                      <span className="text-[11px] text-[#e0b85c]">{item.category}</span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#d6c7b2]">
+                      {item.description}
+                    </p>
+                    {item.cautionNote && (
+                      <div className="mt-2 flex items-start gap-1.5 rounded border border-amber-400/40 bg-amber-950/35 px-2.5 py-2 text-[11px] leading-relaxed text-amber-200">
+                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+                        <span>{item.cautionNote}</span>
+                      </div>
+                    )}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Lightbox Overlay when an image is clicked */}
@@ -286,7 +386,7 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
             onClick={() => setPreviewItem(null)}
           >
             <div
-              className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#c9a24d]/60 bg-[#18100c] shadow-2xl"
+              className="relative flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#c9a24d]/60 bg-[#18100c] shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between border-b border-[#c9a24d]/30 px-4 py-3">
@@ -305,19 +405,25 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="flex flex-1 items-center justify-center bg-[#0d0907] p-4">
+              <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto bg-[#0d0907] p-4">
                 {previewItem.kind === 'character' ? (
                   <TransparentPortrait
                     src={previewItem.src}
                     alt={previewItem.title}
-                    className="max-h-[68vh] w-auto max-w-full object-contain drop-shadow-[0_14px_30px_rgba(0,0,0,0.85)]"
+                    className="max-h-[60dvh] w-auto max-w-full object-contain drop-shadow-[0_14px_30px_rgba(0,0,0,0.85)]"
                   />
                 ) : (
                   <img
                     src={previewItem.src}
                     alt={previewItem.title}
-                    className="max-h-[68vh] w-auto max-w-full rounded-lg object-contain"
+                    className="max-h-[60dvh] w-auto max-w-full rounded-lg object-contain"
                   />
+                )}
+                {previewItem.cautionNote && (
+                  <div className="mt-3 flex w-full items-start gap-2 rounded-lg border border-amber-400/45 bg-amber-950/35 px-3.5 py-2.5 text-xs leading-relaxed text-amber-200">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                    <span>{previewItem.cautionNote}</span>
+                  </div>
                 )}
               </div>
             </div>

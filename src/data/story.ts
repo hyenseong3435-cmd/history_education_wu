@@ -243,14 +243,14 @@ export const ENDINGS: Record<string, EndingData> = {
     category: '정치적 기반 부족 실패',
     tone: 'serious',
     title: '배드 엔딩 · 실패한 황후 (황제의 총애 상실)',
-    subtitle: '이치의 마음이 식은 상태에서 상관의를 처리하자, 황제가 크게 격노했습니다.',
+    subtitle: '이치의 총애가 식은 상태에서 상관의를 처리하자, 황제가 크게 격노했습니다.',
     quote: '“짐에 대한 신의도 저버리더니 이제는 조정의 대신마저 함부로 처단하려 드시오! 더 이상 정무에 관여하지 마시오.”',
     speaker: '당 고종 (이치)',
     endingSymbol: 'seal_crack',
     characterAsset: 'gaozong_young',
     background: 'wang_palace_crimson',
     description:
-      '이치가 당신을 정적으로 인식할 만큼 애정이 식은 상태(3 미만)에서 상관의를 성급히 처리하려 하자, 고종이 격노하여 당신을 모든 정치 활동에서 배제했습니다. 되돌아가기를 통해 이전 분기(EP.06 이치의 마음 또는 EP.07)를 다시 선택할 수 있습니다.',
+      '이치가 당신을 정적으로 인식할 만큼 총애가 식은 상태(3 미만)에서 상관의를 성급히 처리하려 하자, 고종이 격노하여 당신을 모든 정치 활동에서 배제했습니다. 되돌아가기를 통해 이전 분기(EP.06 총애 분기 또는 EP.07)를 다시 선택할 수 있습니다.',
     historicalComparison:
       '664년 실제 상관의 사건 당시에도 고종이 무황후 폐위를 논의했으나, 무측천이 직접 달려와 호소하고 고종의 신뢰를 회복하면서 오히려 상관의를 제거할 수 있었습니다.',
   },
@@ -945,14 +945,222 @@ export const EPISODES: Record<string, Episode> = {
           { assetId: 'sogdian_merchant_2', name: '소그드 상인(2)', position: 'right', isSpeaking: true },
         ],
         text: '호선무 공연이 끝난 뒤, 소그드 상인들이 앞으로 나와 유리잔, 향료, 직물, 보석 등 서역의 진상품을 바쳤습니다. 무원조는 서역에서 온 사람들이 단순히 이국적인 문화를 소개하는 데 그치지 않고, 장안의 상품과 교역을 연결하는 중요한 역할을 수행하고 있음을 깨달았습니다.',
+        nextStepId: 'e2_tour_concept',
+      },
+      // === 특별 스토리 · 장안의 하루 (소그드 상인 계약 이전) ===
+      e2_tour_concept: {
+        id: 'e2_tour_concept',
+        type: 'narration',
+        background: 'palace_exterior_sunset',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
+        text: '연회의 여운이 채 가시지 않은 어느 날 오후. 답답한 궁궐을 벗어나 이치와 함께 거닐 만한 궁 밖 나들이 장소를 물색해 두기로 마음먹은 무원조는, 소박한 나들이 차림으로 갈아입고 궁문을 나서 장안 시내를 직접 살펴보기로 했습니다.',
+        nextStepId: 'e2_tour_intro_1',
+      },
+      e2_tour_intro_1: {
+        id: 'e2_tour_intro_1',
+        type: 'narration',
+        background: 'changan_panorama',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
+        text: '당의 수도 장안. 이곳은 황제와 관료들이 정무를 논하는 궁성 바깥으로, 먼 사막과 바다를 건너온 낯선 얼굴들이 거리마다 어깨를 스치는 거대한 도성이었습니다.\n서역 상인들은 낙타에 싣고 온 진귀한 물건을 늘어놓았고, 페르시아 방면에서 온 이들은 저마다의 제단에서 기도를 올렸습니다. 낯선 악기 소리와 춤사위가 골목마다 번져 나왔고, 신라와 일본에서 온 젊은이들은 서적을 곁에 끼고 당의 율령과 학문을 익히고 있었습니다.',
+        nextStepId: 'e2_tour_intro_2',
+      },
+      e2_tour_intro_2: {
+        id: 'e2_tour_intro_2',
+        type: 'dialogue',
+        background: 'changan_panorama',
+        characters: [
+          { assetId: 'silhouette_male', name: '호위', position: 'left', isSpeaking: true },
+          { assetId: 'wu_soyi_teal', name: '무원조', position: 'right' },
+        ],
+        speaker: '호위 · 무원조',
+        text: '호위: “마마, 최근 장안에는 서역에서 온 상인과 종교인들이 더욱 활발히 왕래하고 있습니다. 외국의 사절과 유학생들도 끊이지 않고 있사옵니다.”\n\n무원조: “장안은 참으로 많은 사람을 품고 있구나. 이들이 이곳에 가져온 것은 무엇일까? 진귀한 물건뿐일까, 아니면 그들의 신앙과 문화, 학문까지 함께 가져온 것일까?”\n\n호위: “폐하와 함께 거닐 만한 명소는 물론, 마마께서 직접 둘러보신다면 궁 안에서는 보기 어려운 장안의 또 다른 모습도 발견하실 수 있을 것이옵니다.”',
+        nextStepId: 'e2_tour_intro_3',
+      },
+      e2_tour_intro_3: {
+        id: 'e2_tour_intro_3',
+        type: 'narration',
+        background: 'changan_panorama',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
+        text: '무원조는 장안성의 구조도를 펼쳐 들었습니다. 그녀의 눈앞에는 낯선 외래 종교의 사원과 외국 상인들이 모여드는 시장, 그리고 여러 나라의 사람들이 어울리는 주점이 표시되어 있었습니다.',
+        nextStepId: 'e2_changan_map',
+      },
+      e2_changan_map: {
+        id: 'e2_changan_map',
+        type: 'changan_map',
+        background: 'changan_panorama',
+        text: '장안성 지도에서 둘러보고 싶은 장소를 선택하세요. 모든 곳을 살펴본 뒤 소그드 상인과 다시 만날 서시로 이동합니다.',
         nextStepId: 'e2_6',
       },
+      // 1) 경교 사원 (대진사)
+      e2_loc_jingjiao_1: {
+        id: 'e2_loc_jingjiao_1',
+        type: 'narration',
+        background: 'changan_panorama',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
+        text: '【장안성 서북쪽 · 경교 사원 대진사(大秦寺)】\n높은 방장 담장을 지나자 낯설면서도 경건한 향내가 풍겨옵니다. 사원의 처마 아래에는 연꽃 위에 십자가가 새겨진 석판이 세워져 있고, 서역에서 온 사제들이 한자로 번역된 경전을 낭송하고 있었습니다.',
+        nextStepId: 'e2_loc_jingjiao_2',
+      },
+      e2_loc_jingjiao_2: {
+        id: 'e2_loc_jingjiao_2',
+        type: 'dialogue',
+        background: 'changan_panorama',
+        characters: [
+          { assetId: 'silhouette_envoy', name: '대진사 경교 사제', position: 'left', isSpeaking: true },
+          { assetId: 'wu_soyi_teal', name: '무원조', position: 'right' },
+        ],
+        speaker: '경교 사제 · 무원조',
+        text: '경교 사제: “멀리 대진국(동로마·시리아 방면)에서 온 우리의 가르침을 태종 폐하께서 반갑게 맞아 주시고, 이 장안 한복판에 사원 건립을 윤허해 주셨사옵니다.”\n\n무원조: “황실이 외래의 신앙까지 도성 안에 품고 경전을 한자로 옮기도록 허락했구나. 이토록 낯선 종교가 백성 곁에 자연스레 자리 잡은 것을 보니 장안의 도량이 참으로 넓구나.”',
+        nextStepId: 'e2_loc_jingjiao_3',
+      },
+      e2_loc_jingjiao_3: {
+        id: 'e2_loc_jingjiao_3',
+        type: 'narration',
+        background: 'changan_panorama',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
+        text: '무원조는 한자와 낯선 서역 문자가 나란히 새겨진 석비를 손끝으로 쓸어보며, 서로 다른 신앙이 한 도성 안에서 어우러져 숨 쉬는 풍경을 오래도록 눈에 담았습니다.',
+        historicalRecordCard: {
+          title: '경교(景教)와 대진사(大秦寺)',
+          bullets: [
+            '635년 페르시아·시리아 방면에서 온 네스토리우스파 그리스도교 선교사 알로펜(阿羅本)이 장안에 들어왔습니다.',
+            '당 태종은 교리를 검토한 뒤 포교와 사원(대진사) 건립을 공식 허가해, 다양한 외래 종교가 공존하는 토대를 마련했습니다.',
+          ],
+          keywords: '경교(네스토리우스파) · 대진사 · 한역 경전',
+        },
+        markExploredLocation: 'jingjiao',
+        returnToStepId: 'e2_changan_map',
+      },
+      // 2) 배화교 사원 (천사 · 조로아스터교) — 4구역 클릭형 문화 체험 탐방
+      e2_loc_zoro_1: {
+        id: 'e2_loc_zoro_1',
+        type: 'zoroastrian_explore',
+        background: 'changan_panorama',
+        text: '장안의 배화교 사원(천사) 4개 구역(사원 입구 · 불의 제단 · 연회 공간 · 사원 앞뜰)을 클릭해 상세 정보를 살펴보세요.',
+        markExploredLocation: 'zoroastrian',
+        returnToStepId: 'e2_changan_map',
+      },
+      // 3) 장안 주점 (호선무 · 외국인 유학생 + 선택지(분기 영향 없음))
+      e2_loc_tavern_1: {
+        id: 'e2_loc_tavern_1',
+        type: 'narration',
+        background: 'western_market_2',
+        artifactShowcase: 'huxuan',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
+        text: '【장안 번화가 주점(호희 주사)】\n주점 안으로 들어서자 포도주가 담긴 유리잔이 부딪히는 소리와 함께 경쾌한 비파·공후 선율이 울려 퍼집니다. 중앙의 둥근 카펫 위에서는 소그드 출신 무희가 현란하게 회전하는 ‘호선무’를 추고, 구석 탁자에서는 신라와 일본(왜)에서 온 젊은 유학생들이 한시와 율령을 논하고 있었습니다.',
+        nextStepId: 'e2_loc_tavern_2',
+      },
+      e2_loc_tavern_2: {
+        id: 'e2_loc_tavern_2',
+        type: 'dialogue',
+        background: 'western_market_2',
+        artifactShowcase: 'huxuan',
+        characters: [
+          { assetId: 'silhouette_envoy', name: '외국인 유학생', position: 'left', isSpeaking: true },
+          { assetId: 'wu_soyi_teal', name: '무원조', position: 'right' },
+        ],
+        speaker: '유학생 · 무원조',
+        text: '신라 유학생: “우리는 국학(國學)에서 당의 율령과 유학을 익히고 있소. 장안의 서점과 주점에서는 여러 나라 학자들이 한자 필담으로 사상을 나누니 매일이 배움이오.”\n\n무원조: “이곳이야말로 나중에 폐하(이치)와 몰래 나와 호선무를 구경하며 쉬기에도 참 좋겠구나. 그런데 저토록 뛰어난 외국 유학생들을 당의 제도 안에서는 어떻게 대우해야 가장 좋을까?”',
+        nextStepId: 'e2_loc_tavern_choice',
+      },
+      e2_loc_tavern_choice: {
+        id: 'e2_loc_tavern_choice',
+        type: 'choice',
+        background: 'western_market_2',
+        artifactShowcase: 'huxuan',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center', isSpeaking: true }],
+        speaker: '장안 주점에서의 사색',
+        text: '신라·일본 유학생들과 대화를 나눈 뒤, 무원조는 먼 타국에서 건너온 젊은이들을 당 조정에서 어떻게 품으면 좋을지 조용히 생각해 봅니다. (※ 장안 거리를 거닐며 떠올린 생각으로, 이후 에피소드 분기에는 영향을 주지 않습니다.)',
+        choices: [
+          {
+            id: 'ep02_tavern_a',
+            label: 'A',
+            text: '외국인을 위한 별도의 과거 시험(빈공과)을 제도화해 인재를 등용한다.',
+            nextStepId: 'e2_loc_tavern_conclusion',
+            feedbackNote: '역사적 성찰 완료 · 이후 분기에는 영향을 주지 않습니다.',
+          },
+          {
+            id: 'ep02_tavern_b',
+            label: 'B',
+            text: '기존 당나라 과거 제도에 외국인 응시 기회를 점진적으로 넓힌다.',
+            nextStepId: 'e2_loc_tavern_conclusion',
+            feedbackNote: '역사적 성찰 완료 · 이후 분기에는 영향을 주지 않습니다.',
+          },
+          {
+            id: 'ep02_tavern_c',
+            label: 'C',
+            text: '유학생들이 당의 문물을 익혀 각자의 고국으로 전파하도록 교류를 지원한다.',
+            nextStepId: 'e2_loc_tavern_conclusion',
+            feedbackNote: '역사적 성찰 완료 · 이후 분기에는 영향을 주지 않습니다.',
+          },
+        ],
+      },
+      e2_loc_tavern_conclusion: {
+        id: 'e2_loc_tavern_conclusion',
+        type: 'narration',
+        background: 'western_market_2',
+        artifactShowcase: 'huxuan',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
+        text: '무원조는 흥겨운 비파 가락과 서역의 춤사위, 그리고 여러 나라 젊은이들의 열띤 문답이 어우러진 주점을 나서며, 이치와 다시 찾아올 만한 밤거리의 정취를 마음에 새겨 두었습니다.',
+        historicalRecordCard: {
+          title: '장안 주점 문화와 외국인 과거 · 빈공과(賓貢科)',
+          bullets: [
+            '당 장안의 주점에서는 ‘호선무(胡旋舞)’ 같은 서역 가무와 포도주가 큰 인기를 누렸습니다.',
+            '훗날 당 조정은 신라·발해·일본·대식국 출신 유학생을 대상으로 한 외국인 과거 시험 ‘빈공과(賓貢科)’를 정례화하여 신라 최치원 같은 명유를 배출했습니다.',
+          ],
+          keywords: '호선무(胡旋舞) · 빈공과(賓貢科) · 신라와 일본 유학생 교류',
+        },
+        markExploredLocation: 'tavern',
+        returnToStepId: 'e2_changan_map',
+      },
+      // 4) 장안 서시 (西市) — 당삼채 · 유리잔 · 당 도기
+      e2_loc_market_1: {
+        id: 'e2_loc_market_1',
+        type: 'narration',
+        background: 'western_market_1',
+        artifactShowcase: 'silkroad_goods',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
+        text: '【장안 서시(西市) 거리】\n수백 채의 점포가 바둑판처럼 늘어서고, 220여 업종의 상인들이 물건을 내어놓는 서시의 장터입니다. 노점 위에는 화려한 삼색 유약을 입힌 ‘당삼채’ 낙타상과 투명하게 빛나는 서역산 ‘유리잔’, 고운 빛깔의 ‘당 도기’가 행인들의 눈을 사로잡고 있었습니다.',
+        nextStepId: 'e2_loc_market_2',
+      },
+      e2_loc_market_2: {
+        id: 'e2_loc_market_2',
+        type: 'dialogue',
+        background: 'western_market_1',
+        artifactShowcase: 'silkroad_goods',
+        characters: [
+          { assetId: 'silhouette_male', name: '호위', position: 'left', isSpeaking: true },
+          { assetId: 'wu_soyi_teal', name: '무원조', position: 'right' },
+        ],
+        speaker: '호위 · 무원조',
+        text: '호위: “마마, 폐하와 단둘이 거닐기에는 인파가 너무 북적이지 않사옵니까? 저기 보이는 유리잔과 비단은 모두 사마르칸트와 페르시아에서 사막을 건너온 진품이옵니다.”\n\n무원조: “단둘이 거니는 정취는 주점이나 곡강지가 좋겠지만, 천하의 부와 정보가 모이는 곳은 단연 이 서시로구나. 언젠가 이 서시의 소그드 상인들과 다시 깊이 이야기를 나누어 보아야겠다.”',
+        nextStepId: 'e2_loc_market_3',
+      },
+      e2_loc_market_3: {
+        id: 'e2_loc_market_3',
+        type: 'narration',
+        background: 'western_market_1',
+        artifactShowcase: 'silkroad_goods',
+        characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
+        text: '삼색 유약을 입힌 낙타상과 당의 고운 도기, 멀리 페르시아에서 건너온 맑은 유리잔이 한 좌판에 나란히 놓인 풍경은 지나는 이들의 발길을 오래 붙잡아 두었습니다.',
+        historicalRecordCard: {
+          title: '서시(西市)와 실크로드 교역 문물',
+          bullets: [
+            '장안 동시(東市)가 주로 귀족·관료용 국내 시장을 담당했다면, 서시(西市)는 서역과 중앙아시아 대상들이 모여 물자를 주고받는 교역 시장이었습니다.',
+            '당삼채(唐三彩)에는 서역 낙타·호인(胡人)의 모습이 자주 등장하며, 서역의 유리 공예와 당의 백자·청자가 활발히 교환되었습니다.',
+          ],
+          keywords: '서시(西市) · 당삼채(唐三彩) · 서역 유리잔 · 당 도기 수출',
+        },
+        markExploredLocation: 'west_market',
+        returnToStepId: 'e2_changan_map',
+      },
+
+      // === 장면 2 · 서시 소그드 상인 계약 ===
       e2_6: {
         id: 'e2_6',
         type: 'narration',
         background: 'western_market_1',
+        artifactShowcase: 'silkroad_goods',
         characters: [{ assetId: 'wu_soyi_teal', name: '무원조', position: 'center' }],
-        text: '장면 2 · 장안의 서시(西市). 며칠 뒤 무원조는 장안의 서시를 방문했습니다. 그곳에서 연회에 참석했던 소그드 상인과 다시 만나, 서역의 여러 지역과 장안을 연결하는 거대한 교역망에 대해 듣게 됩니다.',
+        text: '장면 2 · 장안의 서시(西市). 장안성 곳곳의 사원과 주점, 거리를 직접 거닐어 본 무원조는 며칠 뒤 서시를 다시 찾았습니다. 그곳에서 지난 궁중 연회에 참석했던 소그드 상인과 다시 마주 앉아, 서역 여러 고장과 장안을 잇는 거대한 교역망에 대해 듣게 됩니다.',
         glossary: [
           {
             term: '서시(西市)',
@@ -966,6 +1174,7 @@ export const EPISODES: Record<string, Episode> = {
         id: 'e2_7',
         type: 'dialogue',
         background: 'western_market_2',
+        artifactShowcase: 'silkroad_goods',
         characters: [
           { assetId: 'wu_soyi_teal', name: '무원조', position: 'left' },
           { assetId: 'sogdian_merchant', name: '소그드 상인', position: 'right', isSpeaking: true },
@@ -978,6 +1187,7 @@ export const EPISODES: Record<string, Episode> = {
         id: 'e2_8',
         type: 'dialogue',
         background: 'western_market_2',
+        artifactShowcase: 'silkroad_goods',
         characters: [
           { assetId: 'wu_soyi_teal', name: '무원조', position: 'left', isSpeaking: true },
           { assetId: 'sogdian_merchant', name: '소그드 상인', position: 'right' },
@@ -990,6 +1200,7 @@ export const EPISODES: Record<string, Episode> = {
         id: 'e2_9',
         type: 'dialogue',
         background: 'western_market_2',
+        artifactShowcase: 'silkroad_goods',
         characters: [
           { assetId: 'wu_soyi_teal', name: '무원조', position: 'left' },
           { assetId: 'sogdian_merchant', name: '소그드 상인', position: 'right', isSpeaking: true },
@@ -1081,6 +1292,17 @@ export const EPISODES: Record<string, Episode> = {
     steps: {
       e3_1: {
         id: 'e3_1',
+        type: 'narration',
+        background: 'wang_palace_crimson',
+        characters: [
+          { assetId: 'xiao_smile', name: '소숙비', position: 'left' },
+          { assetId: 'wang_yellow', name: '왕황후', position: 'right' },
+        ],
+        text: '당신이 회임을 했다는 소식은 황궁 전체를 발칵 뒤집었습니다.',
+        nextStepId: 'e3_1_xiao',
+      },
+      e3_1_xiao: {
+        id: 'e3_1_xiao',
         type: 'dialogue',
         background: 'wang_palace_crimson',
         characters: [
@@ -1088,7 +1310,7 @@ export const EPISODES: Record<string, Episode> = {
           { assetId: 'wang_yellow', name: '왕황후', position: 'right' },
         ],
         speaker: '소숙비',
-        text: '당신이 회임을 했다는 소식은 황궁 전체를 발칵 뒤집었습니다. “황후마마, 그 무씨 계집을 이용하시다가 더 큰일만 났지 뭡니까!”',
+        text: '“황후마마, 그 무씨 계집을 이용하시다가 더 큰일만 났지 뭡니까!”',
         nextStepId: 'e3_2',
       },
       e3_2: {
@@ -1600,6 +1822,8 @@ export const EPISODES: Record<string, Episode> = {
         documentSource: '『수서(隋書)』 동이열전 왜국조 · 607년',
         documentBody: '“해 뜨는 곳의 천자가 해 지는 곳의 천자에게 글을 보낸다.\n(日出處天子致書日沒處天子無恙云云)”',
         text: '친서 내용을 확인한 원로 대신들이 크게 반발합니다. “이들의 태도가 심히 오만 불손합니다! 일전 백제-왜 연합 전투에서 손해를 본 것을 생각해서라도 적극 교역을 반대하옵니다. 통촉하여주시옵소서!”',
+        historicalDistinctionNote:
+          '※ 한자 문어 체계: 각국의 구어와 발음은 달랐으나, 한자는 외교 문서(《수서》 왜국조)와 유교 경전·율령·불경 전파에 쓰인 공통 문어로서 관료·승려·지식인 중심의 교류를 이끌었습니다.',
         nextStepId: 'e4_wa_choice',
       },
       e4_wa_choice: {
@@ -1683,7 +1907,7 @@ export const EPISODES: Record<string, Episode> = {
         type: 'history_lesson',
         background: 'changan_panorama',
         lessonId: 'lesson_ep04_east_asia',
-        text: '막간 역사 수업(2) · 당의 3성 6부제와 일본의 2관 8성제, 발해의 3성 6부제 비교 도식을 확인해 보세요.',
+        text: '막간 역사 수업(2) · 한자 문어 체계와 당·발해·일본·신라의 율령 수용·변용 비교 도식을 확인해 보세요.',
         nextEpisodeId: 'ep05',
       },
     },
@@ -1705,7 +1929,7 @@ export const EPISODES: Record<string, Episode> = {
         characters: [{ assetId: 'wu_empress', name: '무원조 (황후)', position: 'center' }],
         text: '당나라에서는 불교가 단순한 종교적 신앙을 넘어 국제적인 교류와 문화적 네트워크의 중요한 요소로 작용했습니다. 당신은 불교계와의 관계를 형성하면서 종교와 정치의 관계를 깊이 고민하게 됩니다. 어느 날, 인도와 남해 지역을 순례하고 돌아온 구법승 의정(義淨, 635~713)이 궁중에 불려 와 자신이 수집한 경전과 여행 기록을 보고합니다.',
         historicalDistinctionNote:
-          '의정(義淨)은 671년 당을 떠나 해로로 수마트라 등 동남아시아를 거쳐 인도에 도착하여 불교를 연구하고 경전을 수집한 뒤, 695년 귀국해 경전을 번역하고 『남해기귀내법전』 등을 남겼습니다.',
+          '의정(義淨)은 671년 해로로 동남아시아를 거쳐 인도에서 불교를 연구하고 695년 귀국해 경전을 번역하며 『남해기귀내법전』·『대당서역구법고승전』을 남겼습니다. 동아시아에서 불교는 신앙뿐 아니라 국가 통합·왕권 강화와 구법승 중심의 국제 교류에도 활용되었습니다.',
         nextStepId: 'e5_2',
       },
       e5_2: {
@@ -2062,7 +2286,7 @@ export const EPISODES: Record<string, Episode> = {
               stats: { determination: 15 },
               relations: { gaozongLove: -10 },
             },
-            feedbackNote: '결단 +15 · 이치의 마음 -10 (2 이하로 하락해 이치가 당신을 정적으로 인식하기 시작합니다)',
+            feedbackNote: '결단 +15 · 총애 -10 (2 이하로 하락해 이치가 당신을 정적으로 인식하기 시작합니다)',
             nextStepId: 'e6_jangson_intro',
           },
           {
@@ -2073,7 +2297,7 @@ export const EPISODES: Record<string, Episode> = {
               stats: { reputation: -5 },
               relations: { gaozongLove: -3 },
             },
-            feedbackNote: '명성 -5 · 이치의 마음 -3 (2 이하로 하락해 이치가 당신을 정적으로 인식합니다)',
+            feedbackNote: '명성 -5 · 총애 -3 (2 이하로 하락해 이치가 당신을 정적으로 인식합니다)',
             nextStepId: 'e6_xiao_curse',
           },
           {
@@ -2084,7 +2308,7 @@ export const EPISODES: Record<string, Episode> = {
               stats: { reputation: -10 },
               relations: { gaozongLove: -2 },
             },
-            feedbackNote: '명성 -10 · 이치의 마음 -2',
+            feedbackNote: '명성 -10 · 총애 -2',
             nextStepId: 'e6_jangson_intro',
           },
           {
@@ -2095,7 +2319,7 @@ export const EPISODES: Record<string, Episode> = {
               stats: { reputation: 10 },
               relations: { gaozongLove: 3 },
             },
-            feedbackNote: '명성 +10 · 이치의 마음 +3',
+            feedbackNote: '명성 +10 · 총애 +3',
             nextStepId: 'e6_jangson_intro',
           },
         ],

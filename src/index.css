@@ -7,15 +7,32 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans-kr);
     background-color: #0d0907;
     color: #f5efe6;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-serif-kr);
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .tabular-nums {

@@ -30,6 +30,58 @@ export interface VideoAssetMeta {
  * Vite serves /public/assets/aistudio/* at /assets/aistudio/*.
  */
 export const TITLE_CREST_IMAGE = '/assets/aistudio/______-______31fcfebf.webp';
+export const CHANGAN_MAP_IMAGE = '/assets/aistudio/________8218527c.png';
+
+export interface SilkRoadArtifactMeta {
+  id: string;
+  title: string;
+  category: string;
+  src: string;
+  originalFile: string;
+  description: string;
+  cautionNote?: string;
+}
+
+export const SILKROAD_ARTIFACTS: SilkRoadArtifactMeta[] = [
+  {
+    id: 'tang_sancai_camel',
+    title: '당삼채 낙타 (唐三彩 駱駝)',
+    category: '당삼채',
+    src: '/assets/aistudio/____708b6da3.jpg',
+    originalFile: '____708b6da3.jpg',
+    description:
+      '갈색·녹색·백색의 삼색 유약으로 구워낸 당대 낙타상입니다. 안장 양옆에 서역인의 얼굴 문양과 가죽 부대, 물병 등이 얹혀 있어 실크로드를 오가며 서시에서 교역하던 대상단의 모습을 생생하게 보여줍니다.',
+  },
+  {
+    id: 'roman_glass',
+    title: '로만글라스 (유리병 · 유리잔)',
+    category: '서역 유리 공예',
+    src: '/assets/aistudio/______6b28d4b3.jpg',
+    originalFile: '______6b28d4b3.jpg',
+    description:
+      '서역과 지중해 방면에서 실크로드와 해상 교역로를 따라 동아시아로 전해진 투명하고 영롱한 유리 제품입니다. 당시 당나라 상류층과 서시 시장에서 매우 진귀한 이국 문물로 거래되었습니다.',
+    cautionNote:
+      "*해당 사진은 경주 황남대총 출토 유물입니다. '로만글라스'라는 점에서 해당 사진을 첨부하였으니, 실제 당에서 발견된 유리 제품과는 다르다는 것을 알립니다.",
+  },
+  {
+    id: 'tang_pottery_lady',
+    title: '당 도기 · 채회여용 (唐代 彩繪女俑)',
+    category: '당 도기',
+    src: '/assets/aistudio/_______bd5f37e9.jpg',
+    originalFile: '_______bd5f37e9.jpg',
+    description:
+      '당나라 시기의 풍성한 복식과 머리 모양, 채색이 남아 있는 도기 여인상입니다. 당의 고온 소성 도기·도자기 기술은 국내 소비는 물론 서역을 향한 주요 교역 품목으로도 큰 명성을 얻었습니다.',
+  },
+  {
+    id: 'tang_sancai_jar',
+    title: '당삼채 삼족 항아리 (唐三彩 三足蓋罐)',
+    category: '당삼채',
+    src: '/assets/aistudio/_______3b2aa271.jpg',
+    originalFile: '_______3b2aa271.jpg',
+    description:
+      '녹색·황갈색·유백색 유약이 어우러져 화려한 색감을 내는 당삼채 뚜껑 달린 삼족 항아리입니다. 세 다리 장식과 유려한 발색은 당대 도공들의 뛰어난 기량을 잘 드러냅니다.',
+  },
+];
 
 export const CHARACTER_ASSETS: Record<CharacterAssetId, CharacterAssetMeta> = {
   wu_soyi_red: {

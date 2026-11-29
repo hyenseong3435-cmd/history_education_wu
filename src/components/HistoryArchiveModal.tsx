@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { HISTORY_LESSONS } from '../data/historyNotes';
-import { ArrowLeft, ArrowRight, BookMarked, GraduationCap, Landmark, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookMarked, GraduationCap, Landmark, X, ZoomIn } from 'lucide-react';
 
 interface HistoryArchiveModalProps {
   isOpen: boolean;
@@ -29,16 +29,19 @@ export const HistoryArchiveModal: React.FC<HistoryArchiveModalProps> = ({
       : 'lesson_ep03_anding_guanlong'
   );
   const [pageIndex, setPageIndex] = useState(0);
+  const [zoomedDiagram, setZoomedDiagram] = useState(false);
 
   useEffect(() => {
     if (isOpen && initialLessonId && HISTORY_LESSONS[initialLessonId]) {
       setSelectedId(initialLessonId);
       setPageIndex(0);
+      setZoomedDiagram(false);
     }
   }, [isOpen, initialLessonId]);
 
   useEffect(() => {
     setPageIndex(0);
+    setZoomedDiagram(false);
   }, [selectedId]);
 
   if (!isOpen) return null;
@@ -52,8 +55,14 @@ export const HistoryArchiveModal: React.FC<HistoryArchiveModalProps> = ({
   const activeSummary = activePage?.summary ?? lesson.summary;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-5">
-      <div className="relative flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-[#c9a24d]/60 bg-[#18100c] text-[#f5efe6] shadow-2xl">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2.5 backdrop-blur-sm sm:p-5"
+      onClick={onClose}
+    >
+      <div
+        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-[#c9a24d]/60 bg-[#18100c] text-[#f5efe6] shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Top "막간의 역사 수업!" Banner inside 사료 노트 */}
         <div className="flex shrink-0 items-center justify-between border-b border-[#c9a24d]/35 bg-gradient-to-r from-[#5e1310] via-[#45100d] to-[#24140e] px-5 py-3">
           <div className="flex items-center gap-2.5">
@@ -77,8 +86,8 @@ export const HistoryArchiveModal: React.FC<HistoryArchiveModalProps> = ({
           </button>
         </div>
 
-        {/* Wrapped Lesson Tabs (always visible without horizontal clipping) */}
-        <div className="flex shrink-0 flex-wrap gap-1.5 border-b border-[#c9a24d]/20 bg-[#120b08] px-4 py-2.5">
+        {/* Lesson Tabs (scrollable strip on mobile, wrapped on desktop) */}
+        <div className="no-scrollbar flex shrink-0 flex-nowrap gap-1.5 overflow-x-auto border-b border-[#c9a24d]/20 bg-[#120b08] px-3 py-2 sm:flex-wrap sm:overflow-visible sm:px-4 sm:py-2.5">
           {lessonIds.map((id) => {
             const item = HISTORY_LESSONS[id];
             const active = id === selectedId;
@@ -176,9 +185,38 @@ export const HistoryArchiveModal: React.FC<HistoryArchiveModalProps> = ({
             <div className="space-y-3">
               <h4 className="flex items-center gap-2 font-display text-base font-bold text-[#f7e7b4]">
                 <Landmark className="h-4 w-4 shrink-0 text-[#c9a24d]" />
-                <span>동아시아 각국의 율령 수용 현황 비교 도식</span>
+                <span>동아시아 각국의 율령 수용 현황 비교 (당 · 발해 · 일본 · 신라)</span>
               </h4>
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+
+              {lesson.diagramImage && (
+                <div className="rounded-lg border border-[#c9a24d]/45 bg-[#120b08] p-3">
+                  <div className="mb-2 flex items-center justify-between gap-2 text-xs text-[#e6cfa0]">
+                    <span className="font-semibold">{lesson.diagramImage.caption}</span>
+                    <button
+                      type="button"
+                      onClick={() => setZoomedDiagram(true)}
+                      className="inline-flex shrink-0 items-center gap-1 rounded border border-[#c9a24d]/50 bg-[#281912] px-2.5 py-1 text-xs font-semibold text-[#f7e7b4] transition hover:bg-[#5a1411]"
+                    >
+                      <ZoomIn className="h-3.5 w-3.5" />
+                      <span>크게 보기</span>
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setZoomedDiagram(true)}
+                    className="block w-full overflow-hidden rounded-md bg-white p-2 transition hover:ring-2 hover:ring-[#f0cf7b]"
+                    title="클릭하여 크게 보기"
+                  >
+                    <img
+                      src={lesson.diagramImage.src}
+                      alt={lesson.diagramImage.alt}
+                      className="mx-auto max-h-80 w-full object-contain"
+                    />
+                  </button>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {lesson.ritsuryoComparison.map((item) => (
                   <div
                     key={item.country}
@@ -236,6 +274,40 @@ export const HistoryArchiveModal: React.FC<HistoryArchiveModalProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Enlarged Diagram Modal */}
+      {zoomedDiagram && lesson.diagramImage && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
+          onClick={() => setZoomedDiagram(false)}
+        >
+          <div
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#c9a24d]/70 bg-[#18100c] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#c9a24d]/30 bg-[#231610] px-4 py-2.5">
+              <span className="font-display text-sm font-bold text-[#f7e7b4]">
+                {lesson.diagramImage.caption}
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomedDiagram(false)}
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#c9a24d]/40 bg-black/40 text-[#f5efe6] hover:bg-[#7b1c17]"
+                aria-label="도표 확대 창 닫기"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="overflow-auto bg-white p-3 sm:p-5">
+              <img
+                src={lesson.diagramImage.src}
+                alt={lesson.diagramImage.alt}
+                className="mx-auto max-h-[78vh] w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
